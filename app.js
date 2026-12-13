@@ -66,7 +66,7 @@ ptBuilderEl('ptCalculateCompound').onclick=()=>{
  const posMult=negative/g,negMult=positive/g;
  const counts=ptBuilderSpecies.map(x=>x.charge>0?posMult:negMult);
  const totalMass=ptBuilderSpecies.reduce((s,x,i)=>s+x.mass*counts[i],0);
- const formula=ptBuilderSpecies.map((x,i)=>ptBuildFormula(x,counts[i])).join('');
+ const formulaOrder=ptBuilderSpecies.map((x,i)=>({x,count:counts[i],i})).sort((a,b)=>(a.x.charge>0?-1:1)-(b.x.charge>0?-1:1));const formula=formulaOrder.map(v=>ptBuildFormula(v.x,v.count)).join('');
  const totalPositive=pos.reduce((s,x)=>s+x.charge*posMult,0),totalNegative=neg.reduce((s,x)=>s+Math.abs(x.charge)*negMult,0);
  const composition=ptBuilderSpecies.map((x,i)=>({name:x.name,mass:x.mass*counts[i]}));
  const sum=composition.reduce((s,x)=>s+x.mass,0);
